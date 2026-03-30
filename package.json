@@ -1,7 +1,7 @@
 {
   "name": "behance-mcp-server",
   "version": "1.0.0",
-  "description": "MCP server for scraping Behance.net - Projects, Assets, Images, Profiles, and Jobs",
+  "description": "Free MCP server for scraping Behance.net - Projects, Profiles, Images, and Jobs. Alternative to paid Apify services.",
   "main": "dist/index.js",
   "type": "module",
   "bin": {
@@ -11,16 +11,31 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "dev": "tsc --watch",
-    "prepare": "npm run build"
+    "prepare": "npm run build",
+    "test": "echo \"No tests specified yet\" && exit 0",
+    "lint": "echo \"No linter configured yet\" && exit 0",
+    "clean": "rm -rf dist"
   },
   "keywords": [
     "mcp",
     "behance",
     "scraper",
-    "model-context-protocol"
+    "model-context-protocol",
+    "creative",
+    "design",
+    "portfolio",
+    "jobs"
   ],
-  "author": "",
+  "author": "Arnonfr",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Arnonfr/behance-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Arnonfr/behance-mcp-server/issues"
+  },
+  "homepage": "https://github.com/Arnonfr/behance-mcp-server#readme",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.4",
     "cheerio": "^1.0.0-rc.12",

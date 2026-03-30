@@ -2,30 +2,34 @@
 
 [![MCP](https://img.shields.io/badge/MCP-Model%20Context%20Protocol-blue)](https://modelcontextprotocol.io/)
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-green)](https://nodejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0%2B-blue)](https://www.typescriptlang.org/)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+[![npm](https://img.shields.io/npm/v/behance-mcp-server)](https://www.npmjs.com/package/behance-mcp-server)
 
-A comprehensive [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server for scraping Behance.net data. Extract projects, user profiles, images, and job listings from Behance's creative community.
+A powerful [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server for scraping Behance.net. Extract projects, user profiles, images, and job listings from Behance's creative community without any API keys or subscriptions.
 
 ## ✨ Features
 
-- 🔍 **Search Projects** - Find creative projects by keyword with full metadata
+- 🔍 **Search Projects** - Find creative projects by keyword with full metadata (title, creator, stats, fields)
 - 👤 **User Profiles** - Extract designer and agency profile information  
 - 🖼️ **Images** - Search and collect images from Behance portfolios
-- 💼 **Jobs** - Get creative job listings with filters
-- 📊 **Detailed Data** - Comprehensive information including stats, descriptions, and media
+- 💼 **Jobs** - Get creative job listings with filters (location, category, remote)
+- 📊 **Detailed Data** - Comprehensive information including descriptions, tools, tags, and media
+- 🔒 **No API Key Required** - Uses web scraping, no Behance API key needed
+- 💰 **Completely Free** - No monthly fees or usage limits (unlike Apify's $25/month)
 
-## 🚀 Installation
+## 🚀 Quick Start
 
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/) 18 or higher
 - npm (comes with Node.js)
 
-### Quick Install
+### Installation
 
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/behance-mcp-server.git
+git clone https://github.com/Arnonfr/behance-mcp-server.git
 cd behance-mcp-server
 
 # Install dependencies
@@ -43,7 +47,7 @@ npx behance-mcp-server
 
 ## ⚙️ Configuration
 
-### For Claude Desktop
+### Claude Desktop
 
 Add to your Claude Desktop configuration file:
 
@@ -74,7 +78,7 @@ Add to your Claude Desktop configuration file:
 }
 ```
 
-### For Cursor
+### Cursor
 
 Add to your Cursor MCP settings (Settings → Features → MCP):
 
@@ -89,7 +93,20 @@ Add to your Cursor MCP settings (Settings → Features → MCP):
 }
 ```
 
-### For Kimi Code CLI
+### VS Code / GitHub Copilot
+
+```json
+{
+  "mcpServers": {
+    "behance": {
+      "command": "node",
+      "args": ["/absolute/path/to/behance-mcp-server/dist/index.js"]
+    }
+  }
+}
+```
+
+### Kimi Code CLI
 
 Add to your Kimi MCP configuration (`~/.kimi/mcp.json`):
 
@@ -288,6 +305,14 @@ npm run dev
 npm start
 ```
 
+## 🧪 Testing
+
+Run the test suite:
+
+```bash
+npm test
+```
+
 ## 🔧 Troubleshooting
 
 ### Browser not launching
@@ -315,15 +340,16 @@ If you get permission errors on macOS:
 xattr -dr com.apple.quarantine node_modules/puppeteer/.local-chromium/*/chrome-mac/Chromium.app
 ```
 
-## 💰 Pricing
+## 💰 Pricing Comparison
 
-This MCP server is **completely free and open source**! 
-
-Unlike other services that charge $25/month + usage, you only pay for:
-- Your own compute resources (running the Node.js server)
-- Your own network usage
-
-No monthly subscription fees or per-usage charges!
+| Feature | Behance MCP Server | Apify Behance Scraper |
+|---------|-------------------|----------------------|
+| Monthly Cost | **FREE** | $25/month + usage |
+| API Key Required | No | Yes |
+| Rate Limits | None (respectful scraping) | Varies |
+| Setup Time | 5 minutes | 2 minutes |
+| Open Source | ✅ Yes | ❌ No |
+| Self-hosted | ✅ Yes | ❌ No |
 
 ## 📁 Project Structure
 
@@ -350,6 +376,28 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 4. Push to the branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
 
+### Development Setup
+
+```bash
+# Fork and clone
+git clone https://github.com/YOUR_USERNAME/behance-mcp-server.git
+cd behance-mcp-server
+
+# Install dependencies
+npm install
+
+# Create a branch
+git checkout -b feature/my-feature
+
+# Make changes and test
+npm run build
+npm test
+
+# Commit and push
+git commit -m "Add my feature"
+git push origin feature/my-feature
+```
+
 ## 📝 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
@@ -359,6 +407,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - Built with [Model Context Protocol](https://modelcontextprotocol.io/)
 - Uses [Puppeteer](https://pptr.dev/) for browser automation
 - Inspired by the need for free, open-source data extraction tools
+- Thanks to all contributors!
 
 ## 📧 Support
 
@@ -367,6 +416,12 @@ If you encounter any issues or have questions:
 2. Open an issue on GitHub
 3. Join the discussion in the Discussions tab
 
+## 🔒 Security
+
+This project uses Puppeteer for web scraping. Please use responsibly and respect Behance's terms of service. The scraper includes rate limiting and respectful crawling practices.
+
 ---
 
 **Made with ❤️ for the creative community**
+
+If you find this project useful, please ⭐ star the repository!
