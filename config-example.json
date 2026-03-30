@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "behance": {
+      "command": "node",
+      "args": [
+        "/absolute/path/to/behance-mcp/dist/index.js"
+      ]
+    }
+  }
+}
